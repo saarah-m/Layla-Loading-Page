@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="loading.css" />
+</head>
+<body>
+
+  <div class="scene">
+    <div class="mascot-wrap">
+      <video
+        id="layla-video"
+        class="mascot-video"
+        src="newer.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+      >
+        <!-- Fallback text if the browser can't play the video -->
+        Your browser doesn't support this video format.
+      </video>
+
+      <!-- Shown while the video hasn't loaded yet -->
+      <div class="video-placeholder" id="placeholder">
+        <div class="placeholder-icon">👋</div>
+        <p class="placeholder-label">Layla will appear here</p>
+      </div>
+    </div>
+
+
+    <!-- =============================================
+         INFO BANNER
+         ============================================= -->
+    <div class="info-banner">
+
+     
+      <p class="info-tip">⚡ Download the app for a faster experience</p>
+      <p class="info-sub">Works offline &amp; loads instantly.</p>
+
+            <p class="loading-label">Loading</p>
+      <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+  </div><!-- /scene -->
+
+
+  <script>
+    // ─────────────────────────────────────────────
+    // Hide the placeholder once the video is ready.
+    // That's literally all the JS this page needs.
+    // ─────────────────────────────────────────────
+    const video       = document.getElementById('layla-video');
+    const placeholder = document.getElementById('placeholder');
+
+    video.addEventListener('canplay', () => {
+      placeholder.style.display = 'none';
+      video.style.opacity = '1';
+    });
+  </script>
+
+</body>
+</html>

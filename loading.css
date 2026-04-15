@@ -1,0 +1,215 @@
+/* ============================================================
+   MASCOT LOADING PAGE
+   Styled to match Event Set Calculator aesthetic:
+   white background, bold black type, gold/yellow accent
+   ============================================================ */
+
+
+/* ── Reset & fonts ──────────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #F8F8F8;
+  color: #111111;
+}
+
+
+/* ── Scene wrapper ──────────────────────────────────────────── */
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0px;
+  padding: 32px 32px;
+  width: 100%;
+  max-width: 480px;
+}
+
+
+/* ── Logo / app name at the top ─────────────────────────────── */
+/* mirrors the "EVENT SET CALCULATOR" header in the screenshot  */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.app-header-badge {
+  background: #111111;
+  color: #F8F8F8;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  padding: 4px 7px;
+  border: 2px solid #111111;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.app-header-title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+
+/* ── Divider — matches the tab/border style in the app ─────── */
+
+.divider {
+  width: 100%;
+  height: 2px;
+  background: #111111;
+  align-self: stretch;
+}
+
+
+/* ============================================================
+   MASCOT VIDEO AREA
+   ============================================================ */
+
+.mascot-wrap {
+  position: relative;
+  width: 260px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── The actual video ── */
+
+.mascot-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  /* starts invisible — JS fades it in once it can play */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* ── Placeholder shown before layla.webm exists ── */
+
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  /* gold accent border — matches the highlighted row in the app */
+  background: #fdf6e3;
+  border: 2px dashed #e8c84a;
+  border-radius: 12px;
+}
+
+.placeholder-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.placeholder-label {
+  color: #111111;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.placeholder-hint {
+  color: #999999;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+
+/* ============================================================
+   INFO BANNER  (plain text, no card)
+   ============================================================ */
+
+.info-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  margin-top: -69px;
+}
+
+.info-tip {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: 0.2px;
+}
+
+/* gold underline accent on the tip line */
+.info-tip span {
+  border-bottom: 3px solid #e8c84a;
+  padding-bottom: 1px;
+}
+
+.info-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: #888888;
+}
+
+
+/* ── Loading indicator ──────────────────────────────────────── */
+
+.loading-label {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #aaaaaa;
+  margin-bottom: 8px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  /* gold dot to match the accent color */
+  background: #276EC5;
+
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.4s; }
+.dot:nth-child(3) { animation-delay: 0.8s; }
+
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.2; transform: scale(1);   }
+  40%       { opacity: 1;   transform: scale(1.3); }
+}
